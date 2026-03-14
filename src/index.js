@@ -66,8 +66,10 @@ function Header() {
 }
 
 function Pizza(props) {
+  console.log("soldOut value:", props.soldOut);
+  console.log("className:", props.soldOut ? "pizza sold-out" : "pizza");
   return (
-    <div className="pizza">
+    <div className={props.soldOut ? "pizza sold-out" : "pizza"}>
       <img src={props.photoName} alt={props.name} />
       <div>
         <h3>{props.name}</h3>
@@ -79,17 +81,19 @@ function Pizza(props) {
 }
 
 function Menu() {
+  const pizza = pizzaData;
   return (
     <main className="menu">
       <h2>Our Menu</h2>
       <div className="pizzas">
-        {pizzaData.map((pizza) => (
+        {pizza.map((pizza) => (
           <Pizza
             name={pizza.name}
             ingredients={pizza.ingredients}
             price={pizza.price}
             photoName={pizza.photoName}
             key={pizza.name}
+            soldOut={pizza.soldOut}
           />
         ))}
       </div>
