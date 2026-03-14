@@ -98,7 +98,27 @@ function Menu() {
 }
 
 function Footer() {
-  return <footer className="footer"></footer>;
+  const hours = new Date().getHours();
+  const openHour = 8;
+  const closeHour = 22;
+  const isOpen = hours >= openHour && hours <= closeHour;
+  return (
+    <footer className="footer">
+      {isOpen ? (
+        <div className="order">
+          <p>
+            We are open until {closeHour}:00. Come visit us or order online~
+          </p>
+          <button className="btn">Order</button>
+        </div>
+      ) : (
+        <p>
+          We are happy to welcome you between {openHour}:00 and {closeHour}
+          :00.
+        </p>
+      )}
+    </footer>
+  );
 }
 
 const root = ReactDom.createRoot(document.getElementById("root"));
